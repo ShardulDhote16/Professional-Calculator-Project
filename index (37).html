@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator Web App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: #eaeaea;
+            font-family: Roboto, Arial, sans-serif;
+            padding: 0;
+            margin: 0;
+        }
+        .calculator {
+            width: 320px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 28px 20px 20px 20px;
+        }
+        .display {
+            background: #2f8d46;
+            color: #fff;
+            font-size: 2em;
+            text-align: right;
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 18px;
+            min-height: 40px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .btn {
+            padding: 20px;
+            font-size: 1.2em;
+            background: #f4f4f4;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.06);
+            transition: background 0.2s;
+        }
+        .btn.operator {
+            background: #e9ffe1;
+            color: #39984a;
+            font-weight: 600;
+        }
+        .btn.equal {
+            background: #39984a;
+            color: #fff;
+            grid-column: span 2;
+        }
+        .btn.clear {
+            background: #ffe6e6;
+            color: #ef4b4b;
+        }
+        .btn:active {
+            background: #ddd;
+        }
+        @media (max-width: 380px) {
+            .calculator {
+                width: 95vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div id="display" class="display">0</div>
+        <div class="buttons">
+            <button class="btn clear" onclick="clearDisplay()">AC</button>
+            <button class="btn operator" onclick="inputValue('/')">÷</button>
+            <button class="btn operator" onclick="inputValue('*')">×</button>
+            <button class="btn operator" onclick="inputValue('-')">−</button>
+            <button class="btn" onclick="inputValue('7')">7</button>
+            <button class="btn" onclick="inputValue('8')">8</button>
+            <button class="btn" onclick="inputValue('9')">9</button>
+            <button class="btn operator" onclick="inputValue('+')">+</button>
+            <button class="btn" onclick="inputValue('4')">4</button>
+            <button class="btn" onclick="inputValue('5')">5</button>
+            <button class="btn" onclick="inputValue('6')">6</button>
+            <button class="btn" onclick="deleteLast()">⌫</button>
+            <button class="btn" onclick="inputValue('1')">1</button>
+            <button class="btn" onclick="inputValue('2')">2</button>
+            <button class="btn" onclick="inputValue('3')">3</button>
+            <button class="btn" onclick="inputValue('0')">0</button>
+            <button class="btn" onclick="inputValue('.')">.</button>
+            <button class="btn equal" onclick="evaluateDisplay()">=</button>
+        </div>
+    </div>
+    <script>
+        let displayValue = '0';
+
+        function updateDisplay() {
+            document.getElementById('display').textContent = displayValue;
+        }
+
+        function inputValue(val) {
+            if (displayValue === '0' && val !== '.') {
+                displayValue = val;
+            } else {
+                displayValue += val;
+            }
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            displayValue = '0';
+            updateDisplay();
+        }
+
+        function evaluateDisplay() {
+            try {
+                let result = eval(displayValue.replace(/÷/g, '/').replace(/×/g, '*').replace(/−/g, '-'));
+                displayValue = result.toString();
+            } catch (err) {
+                displayValue = 'Error';
+            }
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (displayValue.length > 1) {
+                displayValue = displayValue.slice(0, -1);
+            } else {
+                displayValue = '0';
+            }
+            updateDisplay();
+        }
+    </script>
+</body>
+</html>
